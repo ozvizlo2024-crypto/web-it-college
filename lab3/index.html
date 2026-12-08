@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №3 — Новини НУЛП (CSS Grid + SCSS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav-banner">
+    <div class="nav-banner__inner">
+      <div class="nav-banner__row">
+        <div class="nav-banner__brand">
+          <img src="images/lpnu-logo.svg" alt="НУ Львівська політехніка">
+          <span>Портал новин · НУ «Львівська політехніка»</span>
+        </div>
+        <div class="nav-banner__links">
+          <a href="../index.html">← На головну</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <h1 class="nav-banner__title">Новини університету</h1>
+      <p class="nav-banner__sub">Lab 03 · CSS Grid + SCSS Breakpoints (Mobile: 1 · Tablet: 2 · Desktop: 4) · Олександр Звізло</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="news-grid" aria-label="Новини університету">
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_1.jpg" alt="Новина 1">
+          <span class="news-card__chip">ІТ та інновації</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 23:05</span>
+          <h3 class="news-card__title">Команди студентів-програмістів перемогли у всеукраїнському веболімпіадному турі</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_2.jpg" alt="Новина 2">
+          <span class="news-card__chip">Лабораторії</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 16:10</span>
+          <h3 class="news-card__title">Запуск сучасної навчальної лабораторії вебтехнологій та хмарних сервісів</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_3.jpg" alt="Новина 3">
+          <span class="news-card__chip">Кар'єра</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 15:33</span>
+          <h3 class="news-card__title">Ярмарок стажувань та зустріч із інженерами провідних українських ІТ-компаній</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_4.jpg" alt="Новина 4">
+          <span class="news-card__chip">Міжнародна співпраця</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 14:26</span>
+          <h3 class="news-card__title">Нові програми академічних обмінів для студентів комп'ютерних наук у Європі</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_5.jpg" alt="Новина 5">
+          <span class="news-card__chip">Безпека</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 12:20</span>
+          <h3 class="news-card__title">Воркшоп із захисту вебзастосунків та проєктування надійних REST API</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_6.jpg" alt="Новина 6">
+          <span class="news-card__chip">Стартапи</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 10:45</span>
+          <h3 class="news-card__title">Студентський інкубатор представив п'ять нових цифрових сервісів для освіти</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_7.jpg" alt="Новина 7">
+          <span class="news-card__chip">Відкриті лекції</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 09:42</span>
+          <h3 class="news-card__title">Серія технічних мітапів про TypeScript, Angular та сучасний Node.js бекенд</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__thumb">
+          <img class="news-card__img" src="images/news_8.jpg" alt="Новина 8">
+          <span class="news-card__chip">Кампус</span>
+        </div>
+        <div class="news-card__content">
+          <span class="news-card__date">18.09.2026 · 09:17</span>
+          <h3 class="news-card__title">Модернізація студентського хабу для командної розробки навчальних проєктів</h3>
+          <span class="news-card__more">Читати новину →</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Виконав: Олександр Звізло · КН-310 (ID #09)</span>
+    <a href="../index.html">На головну портфоліо →</a>
+  </footer>
+</body>
+</html>
