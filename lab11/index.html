@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №11 — Express.js CRUD REST API & Swagger UI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .url-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .url-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .id-in {
+      width: 68px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .ep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .m-badge {
+      display: inline-block;
+      min-width: 64px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+    .m-get { background: var(--cyan-light); color: #0e7490; }
+    .m-post { background: var(--emerald-light); color: var(--emerald); }
+    .m-put { background: var(--amber-light); color: var(--amber); }
+    .m-del { background: var(--rose-light); color: var(--rose); }
+    .ep-path { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+    .json-box {
+      width: 100%;
+      min-height: 146px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #fff;
+      resize: vertical;
+    }
+    .inline-grp { display: flex; align-items: center; gap: 8px; }
+    .out-pane { display: none; margin-top: 16px; }
+    .out-pane.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="sub-header">
+    <div class="sub-header__inner">
+      <nav class="sub-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab11" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1>Лабораторна робота №11 · Express.js CRUD API & Swagger UI</h1>
+      <p>Олександр Звізло · Група КН-310 (ID #09) — повний CRUD для <code>TodoItem</code> і документація OpenAPI 3.0 на <code>/api-docs</code>.</p>
+    </div>
+  </header>
+
+  <main class="sub-container">
+    <section class="glass-section">
+      <h2>CRUD HTTP-клієнт</h2>
+      <div class="url-bar">
+        <input id="serverUrl" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-ghost-glass" onclick="setHost('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-ghost-glass" onclick="setHost('https://zvizlo-web-lab11.onrender.com')">Render Cloud</button>
+        <button type="button" class="btn-primary-glass" style="background: var(--violet);" onclick="openDocs()">Swagger UI (/api-docs) ↗</button>
+      </div>
+
+      <div class="ep-row">
+        <div><span class="m-badge m-get">GET</span><span class="ep-path">/api/v1/todoItem</span></div>
+        <button type="button" class="btn-primary-glass" onclick="callApi('GET', '/api/v1/todoItem')">Отримати всі →</button>
+      </div>
+
+      <div class="ep-row">
+        <div><span class="m-badge m-get">GET</span><span class="ep-path">/api/v1/todoItem/:id</span></div>
+        <div class="inline-grp">
+          <input id="getId" class="id-in" value="1" aria-label="ID для GET">
+          <button type="button" class="btn-primary-glass" onclick="callApi('GET', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('getId').value))">Знайти →</button>
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <div><span class="m-badge m-post">POST</span><span class="ep-path">/api/v1/todoItem</span></div>
+        <button type="button" class="btn-primary-glass" style="background: var(--emerald);" onclick="callApi('POST', '/api/v1/todoItem', true)">Створити (201) →</button>
+      </div>
+
+      <div class="ep-row">
+        <div><span class="m-badge m-put">PUT</span><span class="ep-path">/api/v1/todoItem/:id</span></div>
+        <div class="inline-grp">
+          <input id="putId" class="id-in" value="1" aria-label="ID для PUT">
+          <button type="button" class="btn-primary-glass" style="background: var(--amber);" onclick="callApi('PUT', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('putId').value), true)">Оновити (200) →</button>
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <div><span class="m-badge m-del">DELETE</span><span class="ep-path">/api/v1/todoItem/:id</span></div>
+        <div class="inline-grp">
+          <input id="delId" class="id-in" value="1" aria-label="ID для DELETE">
+          <button type="button" class="btn-primary-glass" style="background: var(--rose);" onclick="callApi('DELETE', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('delId').value))">Видалити (204) →</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="bodyInput" style="display:block; font-family:var(--font-mono); font-size:12px; color:var(--ink-muted); margin-bottom:6px;">Тіло JSON (POST / PUT):</label>
+        <textarea id="bodyInput" class="json-box">{
+  "userId": 9,
+  "title": "Перевірити Express CRUD API",
+  "description": "Тестування маршрутів через Swagger UI",
+  "tag": "Навчання",
+  "deadline": "2026-12-22",
+  "isDone": false
+}</textarea>
+      </div>
+
+      <div id="outPane" class="out-pane">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="stLabel">Виконання...</strong>
+          <span id="msLabel" style="font-family:var(--font-mono); color:var(--ink-soft);"></span>
+        </div>
+        <pre class="code-console" id="outBody"></pre>
+      </div>
+    </section>
+
+    <section class="glass-section">
+      <h2>Запуск та документація</h2>
+      <pre class="code-console">cd lab11
+npm install
+npm run dev
+# Swagger UI: http://localhost:3000/api-docs</pre>
+    </section>
+  </main>
+
+  <script>
+    function getBase() {
+      return document.getElementById('serverUrl').value.trim().replace(/\/$/, '');
+    }
+    function setHost(u) {
+      document.getElementById('serverUrl').value = u;
+    }
+    function openDocs() {
+      window.open(getBase() + '/api-docs', '_blank', 'noopener,noreferrer');
+    }
+    async function callApi(method, path, hasBody = false) {
+      const url = getBase() + path;
+      const pane = document.getElementById('outPane');
+      const st = document.getElementById('stLabel');
+      const ms = document.getElementById('msLabel');
+      const body = document.getElementById('outBody');
+      pane.classList.add('show');
+      st.textContent = `${method} ${url}`;
+      body.textContent = 'Завантаження...';
+      const opts = { method, headers: { Accept: 'application/json' } };
+      if (hasBody) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = document.getElementById('bodyInput').value;
+      }
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, opts);
+        ms.textContent = `${Math.round(performance.now() - t0)} мс · HTTP ${res.status}`;
+        if (res.status === 204) {
+          st.textContent = 'HTTP 204 No Content (видалено)';
+          body.textContent = '(Тіло відповіді відсутнє)';
+          return;
+        }
+        const txt = await res.text();
+        const ct = res.headers.get('content-type') || '';
+        st.textContent = `HTTP ${res.status} ${res.statusText}`;
+        body.textContent = ct.includes('json') && txt ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        ms.textContent = `${Math.round(performance.now() - t0)} мс`;
+        st.textContent = 'Помилка підключення';
+        body.textContent = `Не вдалося підключитися до ${url}\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
