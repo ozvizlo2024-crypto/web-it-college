@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №6 — DOM TODO Застосунок</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-hero">
+    <div class="app-hero__inner">
+      <nav class="app-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab6" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1 class="app-hero__title">Лабораторна №6 · Інтерактивний TODO-список (DOM)</h1>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="composer-card">
+      <h2 class="composer-card__title">Створити або редагувати завдання</h2>
+      <form id="todoForm">
+        <div class="composer-grid">
+          <div class="field">
+            <label for="title">Назва завдання</label>
+            <input type="text" id="title" name="title" required placeholder="Введіть заголовок...">
+          </div>
+          <div class="field">
+            <label for="tag">Категорія</label>
+            <select id="tag" name="tag">
+              <option value="Навчання">Навчання</option>
+              <option value="Практика">Практика</option>
+              <option value="Робота">Робота</option>
+              <option value="Особисте">Особисте</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deadline">Дедлайн</label>
+            <input type="date" id="deadline" name="deadline">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Опис</label>
+          <textarea id="description" name="description" placeholder="Короткий опис..."></textarea>
+        </div>
+        <div class="composer-actions">
+          <button type="submit" class="btn btn--primary">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-save"></use></svg>
+            <span>Додати завдання</span>
+          </button>
+          <button type="reset" class="btn btn--reset">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-reset"></use></svg>
+            <span>Очистити</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div class="feed-bar">
+      <h2>Активні картки</h2>
+      <span class="filter-pill active" id="taskCounter">Усього: 0</span>
+    </div>
+
+    <div id="todoList" class="task-grid"></div>
+  </main>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div>
+        <div class="task-card__top">
+          <h3 class="task-card__title"></h3>
+          <span class="task-card__tag"></span>
+        </div>
+        <p class="task-card__desc"></p>
+      </div>
+      <div>
+        <div class="task-card__meta">
+          <span>Дедлайн: <strong class="task-card__deadline"></strong></span>
+          <span class="task-card__status">Активне</span>
+        </div>
+        <div class="task-card__actions" style="margin-top: 12px;">
+          <button type="button" class="btn btn--complete">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-checked"></use></svg>
+            <span>Готово</span>
+          </button>
+          <button type="button" class="btn btn--edit">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-edit"></use></svg>
+            <span>Змінити</span>
+          </button>
+          <button type="button" class="btn btn--delete">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-delete"></use></svg>
+            <span>Видалити</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
