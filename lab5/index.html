@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №5 — ООП у JavaScript</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .class-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .class-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--violet-light);
+      color: var(--violet);
+    }
+    .class-chip--cyan {
+      background: var(--cyan-light);
+      color: #0e7490;
+    }
+  </style>
+</head>
+<body>
+  <header class="sub-header">
+    <div class="sub-header__inner">
+      <nav class="sub-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab5" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1>Лабораторна робота №5 · Система класів ES6</h1>
+      <p>Олександр Звізло · Група КН-310 (ID #09) — модульні ES6-класи, спадкування та композиція об'єктів.</p>
+    </div>
+  </header>
+
+  <main class="sub-container">
+    <section class="glass-section">
+      <h2>Варіант 2 · Онлайн-магазин</h2>
+      <div class="class-chips">
+        <span class="class-chip">Product</span>
+        <span class="class-chip">User</span>
+        <span class="class-chip class-chip--cyan">Customer extends User</span>
+        <span class="class-chip">Order</span>
+      </div>
+      <pre class="code-console" id="store-log">Завантаження модулів...</pre>
+    </section>
+
+    <section class="glass-section">
+      <h2>Варіант 1 · Система управління курсами</h2>
+      <div class="class-chips">
+        <span class="class-chip">Person</span>
+        <span class="class-chip class-chip--cyan">Teacher extends Person</span>
+        <span class="class-chip class-chip--cyan">Student extends Person</span>
+        <span class="class-chip">Course</span>
+      </div>
+      <pre class="code-console" id="courses-log">Завантаження модулів...</pre>
+    </section>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
