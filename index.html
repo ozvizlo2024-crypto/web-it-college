@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web-програмування — Олександр Звізло (КН-310)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-topbar">
+        <div class="student-pill">
+          <span class="student-dot"></span>
+          <span>Олександр Звізло · Група КН-310 · ID #09</span>
+        </div>
+        <a class="hero-gh-link" href="https://github.com/ozvizlo2024-crypto/web-it-college" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub Репозиторій</span>
+        </a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-heading">Лабораторні роботи з <span>Web-програмування</span></h1>
+          <p class="hero-lead">
+            ВСП «Фаховий коледж інформаційних технологій НУ "Львівська політехніка"» — практичні проєкти від адаптивної верстки й JavaScript до TypeScript, Angular 21 та REST API на Node.js / Express + Swagger.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-tile">
+            <span class="metric-num">09</span>
+            <span class="metric-label">Робіт</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-num">#09</span>
+            <span class="metric-label">User ID</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-num">КН-310</span>
+            <span class="metric-label">Група</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <div class="toolbar-glass">
+      <div class="tab-group" id="tabFilters">
+        <button type="button" class="tab-pill active" data-cat="all">Усі (9)</button>
+        <button type="button" class="tab-pill" data-cat="frontend">HTML/SCSS & JS</button>
+        <button type="button" class="tab-pill" data-cat="spa">Fetch, TS & Angular</button>
+        <button type="button" class="tab-pill" data-cat="backend">Node & Express API</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Пошук за темою або технологією...">
+    </div>
+
+    <section class="showcase-grid" id="cardsGrid">
+      <article class="lab-card" data-cat="frontend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">03</span>
+            <span class="cat-tag">SCSS / Grid</span>
+          </div>
+          <h2 class="card-title">Адаптивна сітка CSS Grid та SCSS</h2>
+          <p class="card-text">Відтворення новинного розділу університету з брейкпоінтами 1 / 2 / 4 колонки та міксином <code>respond-to</code>.</p>
+          <div class="tag-list">
+            <span class="tech-tag">CSS Grid</span>
+            <span class="tech-tag">SCSS</span>
+            <span class="tech-tag">Responsive</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab3/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab3" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="frontend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">04</span>
+            <span class="cat-tag">JavaScript</span>
+          </div>
+          <h2 class="card-title">Функції, рекурсія та замикання</h2>
+          <p class="card-text">Стрілочні та функціональні вирази, рекурсивні суми, фабрики замикань і функції вищого порядку для <code>Set</code>.</p>
+          <div class="tag-list">
+            <span class="tech-tag">ES6+</span>
+            <span class="tech-tag">Recursion</span>
+            <span class="tech-tag">Closures</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab4/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab4" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="frontend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">05</span>
+            <span class="cat-tag">ООП ES6</span>
+          </div>
+          <h2 class="card-title">Система класів у JavaScript</h2>
+          <p class="card-text">Модульне проєктування класів, спадкування та агрегація об’єктів для інтернет-магазину й платформи курсів.</p>
+          <div class="tag-list">
+            <span class="tech-tag">Classes</span>
+            <span class="tech-tag">ES Modules</span>
+            <span class="tech-tag">OOP</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab5/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab5" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="frontend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">06</span>
+            <span class="cat-tag">DOM API</span>
+          </div>
+          <h2 class="card-title">Інтерактивний TODO-застосунок</h2>
+          <p class="card-text">Динамічне керування списком завдань через <code>&lt;template&gt;</code>, делегування подій та SVG-спрайт.</p>
+          <div class="tag-list">
+            <span class="tech-tag">DOM</span>
+            <span class="tech-tag">Events</span>
+            <span class="tech-tag">SVG Sprite</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab6/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab6" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="spa">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">07</span>
+            <span class="cat-tag cat-tag--spa">Fetch API</span>
+          </div>
+          <h2 class="card-title">Інтеграція з MockAPI (Fetch)</h2>
+          <p class="card-text">Асинхронний CRUD через <code>fetch()</code> і <code>async/await</code> із прив’язкою до <code>userId: 9</code> та фільтром завдань.</p>
+          <div class="tag-list">
+            <span class="tech-tag">Fetch API</span>
+            <span class="tech-tag">MockAPI</span>
+            <span class="tech-tag">ID #09</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab7/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab7" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="spa">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">08</span>
+            <span class="cat-tag cat-tag--spa">TypeScript</span>
+          </div>
+          <h2 class="card-title">TypeScript, Webpack і Repository</h2>
+          <p class="card-text">Строга типізація <code>Todo</code>, патерн <code>TodoRepository</code> / <code>ApiTodoRepository</code> та production-збірка Webpack 5.</p>
+          <div class="tag-list">
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Webpack 5</span>
+            <span class="tech-tag">SCSS</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab8/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab8" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="spa">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">09</span>
+            <span class="cat-tag cat-tag--spa">Angular 21</span>
+          </div>
+          <h2 class="card-title">Todo SPA на Angular 21</h2>
+          <p class="card-text">Standalone-компонент, Signals, <code>computed</code>-фільтрація, <code>HttpClient</code> та RxJS для роботи з API (ID #9).</p>
+          <div class="tag-list">
+            <span class="tech-tag">Angular 21</span>
+            <span class="tech-tag">Signals</span>
+            <span class="tech-tag">RxJS</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab9/dist/lab9/browser/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab9" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="backend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">10</span>
+            <span class="cat-tag cat-tag--api">Node.js HTTP</span>
+          </div>
+          <h2 class="card-title">HTTP-сервер на Node.js та CORS</h2>
+          <p class="card-text">Власний сервер на модулі <code>http</code>, ES Modules, preflight CORS, JSON-видача для <code>userId: 9</code> та вебтестер.</p>
+          <div class="tag-list">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">HTTP</span>
+            <span class="tech-tag">CORS</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab10/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab10" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+
+      <article class="lab-card" data-cat="backend">
+        <div>
+          <div class="card-head">
+            <span class="num-circle">11</span>
+            <span class="cat-tag cat-tag--api">Express + Swagger</span>
+          </div>
+          <h2 class="card-title">CRUD REST API та Swagger UI</h2>
+          <p class="card-text">Express.js 5 API (<code>GET/POST/PUT/DELETE</code>) з валідацією, HTTP-статусами та OpenAPI 3.0 документацією на <code>/api-docs</code>.</p>
+          <div class="tag-list">
+            <span class="tech-tag">Express 5</span>
+            <span class="tech-tag">OpenAPI 3.0</span>
+            <span class="tech-tag">Swagger UI</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="lab11/index.html" class="btn-primary-glass">Відкрити →</a>
+          <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="btn-ghost-glass">Код ↗</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <span>© 2026 Олександр Звізло · КН-310 (ID #09)</span>
+    <a href="https://github.com/ozvizlo2024-crypto/web-it-college" target="_blank" rel="noopener noreferrer">github.com/ozvizlo2024-crypto/web-it-college ↗</a>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('#tabFilters .tab-pill');
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('#cardsGrid .lab-card');
+    let currentCat = 'all';
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchCat = currentCat === 'all' || card.dataset.cat === currentCat;
+        const matchText = !q || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(matchCat && matchText));
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCat = tab.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
