@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №4 — Функції у JavaScript</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .fn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .fn-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fn-tile__label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .fn-tile__call {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--violet);
+      background: var(--violet-light);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .fn-tile__out {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .calc-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .calc-field label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .calc-field input {
+      width: 90px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <header class="sub-header">
+    <div class="sub-header__inner">
+      <nav class="sub-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab4" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1>Лабораторна робота №4 · Функції у JavaScript</h1>
+      <p>Олександр Звізло · Група КН-310 (ID #09) — декларації, вирази, стрілочні функції, рекурсія, замикання та колбеки.</p>
+    </div>
+  </header>
+
+  <main class="sub-container">
+    <section class="glass-section">
+      <h2>Варіант 1</h2>
+      <div class="fn-grid" id="v1-grid"></div>
+    </section>
+
+    <section class="glass-section">
+      <h2>Варіант 2</h2>
+      <div class="fn-grid" id="v2-grid"></div>
+    </section>
+
+    <section class="glass-section">
+      <h2>Онлайн-калькулятор функцій</h2>
+      <div class="calc-bar">
+        <div class="calc-field">
+          <label for="valN">n (1..25)</label>
+          <input id="valN" type="number" value="9" min="1" max="25">
+        </div>
+        <div class="calc-field">
+          <label for="valA">a</label>
+          <input id="valA" type="number" value="3">
+        </div>
+        <div class="calc-field">
+          <label for="valB">b (r)</label>
+          <input id="valB" type="number" value="2">
+        </div>
+        <button type="button" id="calcBtn" class="btn-primary-glass">Виконати розрахунок →</button>
+      </div>
+      <pre class="code-console" id="calcOutput">Натисніть кнопку вище для обчислення з власними аргументами.</pre>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
