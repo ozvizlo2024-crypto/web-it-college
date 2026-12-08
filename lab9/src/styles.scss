@@ -1,0 +1,36 @@
+:root {
+  --bg-ice: #f0f4fa;
+  --navy: #0b1226;
+  --surface: rgba(255, 255, 255, 0.9);
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border: #dce4f0;
+  --violet: #6d28d9;
+  --violet-soft: #ede9fe;
+  --cyan: #0891b2;
+  --cyan-soft: #cffafe;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --font-display: 'Outfit', -apple-system, sans-serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-ice);
+  background-image:
+    radial-gradient(at 8% 0%, rgba(109, 40, 217, 0.12) 0px, transparent 48%),
+    radial-gradient(at 92% 6%, rgba(8, 145, 178, 0.14) 0px, transparent 45%);
+  min-height: 100vh;
+}
