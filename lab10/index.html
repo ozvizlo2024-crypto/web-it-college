@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №10 — Node.js HTTP Server</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .url-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .url-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .ep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .m-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+    .m-get { background: var(--cyan-light); color: #0e7490; }
+    .m-opt { background: var(--amber-light); color: var(--amber); }
+    .ep-path { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+    .out-pane { display: none; margin-top: 16px; }
+    .out-pane.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="sub-header">
+    <div class="sub-header__inner">
+      <nav class="sub-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab10" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1>Лабораторна робота №10 · Node.js HTTP Server</h1>
+      <p>Олександр Звізло · Група КН-310 (ID #09) — модуль <code>http</code>, ES Modules, CORS та JSON API.</p>
+    </div>
+  </header>
+
+  <main class="sub-container">
+    <section class="glass-section">
+      <h2>Тестер HTTP-запитів</h2>
+      <div class="url-bar">
+        <input id="serverUrl" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-ghost-glass" onclick="setHost('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-ghost-glass" onclick="setHost('https://zvizlo-web-lab10.onrender.com')">Render Cloud</button>
+      </div>
+
+      <div class="ep-row">
+        <div>
+          <span class="m-badge m-get">GET</span>
+          <span class="ep-path">/</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">HTML-перевірка статусу</span>
+        </div>
+        <button type="button" class="btn-primary-glass" onclick="sendReq('/')">Перевірити →</button>
+      </div>
+
+      <div class="ep-row">
+        <div>
+          <span class="m-badge m-get">GET</span>
+          <span class="ep-path">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">JSON-дані завдань (userId: 9)</span>
+        </div>
+        <button type="button" class="btn-primary-glass" onclick="sendReq('/api/v1/todoItem')">Отримати JSON →</button>
+      </div>
+
+      <div class="ep-row">
+        <div>
+          <span class="m-badge m-opt">OPTIONS</span>
+          <span class="ep-path">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">CORS preflight</span>
+        </div>
+        <span class="m-badge m-get">204 No Content</span>
+      </div>
+
+      <div id="outPane" class="out-pane">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="stLabel">Виконання...</strong>
+          <span id="msLabel" style="font-family:var(--font-mono); color:var(--ink-soft);"></span>
+        </div>
+        <pre class="code-console" id="outBody"></pre>
+      </div>
+    </section>
+
+    <section class="glass-section">
+      <h2>Запуск та деплой</h2>
+      <pre class="code-console">cd lab10
+npm start
+# http://localhost:3000/api/v1/todoItem</pre>
+    </section>
+  </main>
+
+  <script>
+    function setHost(u) {
+      document.getElementById('serverUrl').value = u;
+    }
+    async function sendReq(path) {
+      const url = document.getElementById('serverUrl').value.trim().replace(/\/$/, '') + path;
+      const pane = document.getElementById('outPane');
+      const st = document.getElementById('stLabel');
+      const ms = document.getElementById('msLabel');
+      const body = document.getElementById('outBody');
+      pane.classList.add('show');
+      st.textContent = `GET ${url}`;
+      body.textContent = 'Завантаження...';
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url);
+        const dt = Math.round(performance.now() - t0);
+        ms.textContent = `${dt} мс · HTTP ${res.status}`;
+        const txt = await res.text();
+        const ct = res.headers.get('content-type') || '';
+        st.textContent = `HTTP ${res.status} (${ct.includes('json') ? 'JSON' : 'HTML'})`;
+        body.textContent = ct.includes('json') ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        ms.textContent = `${Math.round(performance.now() - t0)} мс`;
+        st.textContent = 'Помилка підключення';
+        body.textContent = `Не вдалося підключитися до ${url}\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
