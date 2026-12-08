@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №7 — Fetch API та MockAPI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-hero">
+    <div class="app-hero__inner">
+      <nav class="app-nav">
+        <a href="../index.html">← До портфоліо</a>
+        <a href="https://github.com/ozvizlo2024-crypto/web-it-college/tree/main/lab7" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
+      </nav>
+      <h1 class="app-hero__title" id="mainHeader">Лабораторна №7 · Fetch API</h1>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="composer-card">
+      <h2 class="composer-card__title">Нове або редаговане завдання (MockAPI)</h2>
+      <form id="todoForm">
+        <div class="composer-grid">
+          <div class="field">
+            <label for="title">Назва</label>
+            <input type="text" id="title" name="title" required placeholder="Введіть заголовок...">
+          </div>
+          <div class="field">
+            <label for="tag">Категорія</label>
+            <select id="tag" name="tag">
+              <option value="Навчання">Навчання</option>
+              <option value="Практика">Практика</option>
+              <option value="Робота">Робота</option>
+              <option value="Особисте">Особисте</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deadline">Дедлайн</label>
+            <input type="date" id="deadline" name="deadline">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Опис</label>
+          <textarea id="description" name="description" placeholder="Деталі для MockAPI..."></textarea>
+        </div>
+        <div class="composer-actions">
+          <button type="submit" class="btn btn--primary">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-save"></use></svg>
+            <span>Додати завдання</span>
+          </button>
+          <button type="reset" class="btn btn--reset">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-reset"></use></svg>
+            <span>Очистити</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div class="feed-bar">
+      <h2>Завдання з MockAPI</h2>
+      <div class="filter-pills">
+        <button type="button" id="filterAll" class="filter-pill active">Усі</button>
+        <button type="button" id="filterMine" class="filter-pill">Тільки мої (#9)</button>
+      </div>
+    </div>
+
+    <div id="loadingIndicator" class="loading-strip">Завантаження даних з MockAPI...</div>
+    <div id="todoList" class="task-grid"></div>
+  </main>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div>
+        <div class="task-card__top">
+          <h3 class="task-card__title"></h3>
+          <span class="task-card__tag"></span>
+        </div>
+        <p class="task-card__desc"></p>
+      </div>
+      <div>
+        <div class="task-card__meta">
+          <span>ID: <strong class="task-card__id"></strong></span>
+          <span>Студент: #<strong class="task-card__userid"></strong></span>
+          <span>Дедлайн: <strong class="task-card__deadline"></strong></span>
+          <span>Створено: <strong class="task-card__created"></strong></span>
+          <span class="task-card__status"></span>
+        </div>
+        <div class="task-card__actions" style="margin-top: 12px;">
+          <button type="button" class="btn btn--complete">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-checked"></use></svg>
+            <span>Готово</span>
+          </button>
+          <button type="button" class="btn btn--edit">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-edit"></use></svg>
+            <span>Змінити</span>
+          </button>
+          <button type="button" class="btn btn--delete">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-delete"></use></svg>
+            <span>Видалити</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
